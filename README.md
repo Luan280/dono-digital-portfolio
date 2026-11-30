@@ -16,6 +16,8 @@
 
 ---
 
+> 📄 **Estudo de caso em uma página (para recrutadores):** [docs/case-study.md](docs/case-study.md)
+
 # About
 
 A **Dono Digital** ([digital.donoon.com.br](https://digital.donoon.com.br)) é a frente de soluções digitais da Donoon: criação de sites e landing pages, sistemas web sob medida, hospedagem e manutenção para pequenas e médias empresas.
@@ -51,7 +53,7 @@ A aplicação da Dono Digital está **em produção desde a V1** e reúne:
 | Administração | Django Admin customizado |
 | Infraestrutura | Docker, Docker Compose, Nginx, Gunicorn, Cloudflare |
 | E-mail | Resend (API) |
-| Qualidade | pytest, pytest-django, coverage, Ruff, Playwright + axe-core, GitHub Actions |
+| Qualidade | pytest, pytest-django, coverage, Ruff, Playwright + axe-core; CI no GitHub Actions (execução suspensa; validação local) |
 
 ---
 

@@ -13,7 +13,7 @@
 | Playwright (Python) | Testes de interface em Chromium, com execuções em Firefox e WebKit |
 | axe-core | Acessibilidade automatizada dentro dos testes de interface |
 | Ruff | Lint e formatação |
-| GitHub Actions | CI de documentação, segurança, Python e build do CSS |
+| GitHub Actions | Workflow de documentação, segurança, Python e build do CSS versionado; **execução suspensa** desde nov/2026 por bloqueio de cobrança da conta — a validação passou a ser feita localmente com os mesmos comandos |
 
 # What Is Covered
 

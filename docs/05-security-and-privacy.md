@@ -17,7 +17,7 @@
 | Força bruta no Admin | Limite de tentativas e sessão curta |
 | Spam | Honeypot e limite por IP |
 | Acesso direto à origem | Origem aceita apenas tráfego da Cloudflare |
-| Vazamento de segredos | Variáveis de ambiente e varredura na CI |
+| Vazamento de segredos | Variáveis de ambiente e varredura de segredos no pipeline de validação |
 | Clickjacking | `frame-ancestors 'none'` e `X-Frame-Options: DENY` |
 
 # Content Security Policy

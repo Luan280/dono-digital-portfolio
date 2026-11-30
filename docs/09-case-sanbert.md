@@ -1,36 +1,44 @@
 # Client Project: Sanbert Soluções
 
-> Parte do estudo de caso da [Dono Digital](../README.md).
+> Parte do estudo de caso da [Dono Digital](../README.md). Projeto para cliente real, citado com autorização. Código, dados e acessos do cliente são privados; este documento usa apenas informações públicas do site e a documentação do projeto.
 
----
+![Site público da Sanbert Soluções](images/landing-sanbert.jpg)
 
 | | |
 |---|---|
 | **Cliente** | Sanbert Soluções — construção e reformas, São Paulo |
 | **Site** | [sanbert.com.br](https://sanbert.com.br) |
-| **Tipo** | Site institucional com portfólio de obras e painel administrativo |
-| **Desenvolvido por** | Dono Digital |
+| **Entrega** | Site institucional, portfólio de obras, captação de orçamentos e painel administrativo |
+| **Desenvolvido por** | Dono Digital (Luan Ferreira Lima) |
 
-# The Need
+## Contexto e problema
+A construtora precisava apresentar seus serviços e obras realizadas e receber pedidos de orçamento, mantendo o conteúdo atualizado **sem depender de um desenvolvedor**.
 
-Uma empresa de construção civil precisava apresentar seus serviços, mostrar obras realizadas e receber pedidos de orçamento, atualizando o conteúdo sem depender de um desenvolvedor.
+## Levantamento de requisitos
+Mapeamento das páginas a partir de um protótipo, definição de rotas, modelo de dados, regras de publicação, decisões registradas (ADRs) e um plano de entrega em PRs numerados, cada um com escopo e critérios de pronto.
 
-# The Solution
+## Solução
+- Site institucional responsivo: serviços, sobre, missão/visão/valores, contato.
+- **Portfólio de obras** com galeria, ordenação por arrastar e mapa pelo endereço.
+- Pedidos de orçamento com encaminhamento ao WhatsApp e depoimentos de clientes.
+- **Painel administrativo** (Django Admin com tema da marca em `/painel/`): visão geral, obras, conteúdo institucional, depoimentos e leads, com grupos e permissões.
 
-- Site institucional com serviços, sobre, missão, visão e valores, e contato.
-- **Portfólio de obras** gerenciado pelo painel administrativo.
-- Pedidos de orçamento e depoimentos de clientes gerenciados no painel.
-- SEO técnico e páginas responsivas.
-- Hospedagem e publicação com Docker, Gunicorn e Nginx.
+## Tecnologias
+Python 3.12 · Django 5.2 LTS · PostgreSQL 17 · Django Templates · CSS por tokens · JavaScript nativo · Docker / Compose · Nginx · Cloudflare · pytest · Ruff
 
-# Technology
+## Segurança e qualidade
+CSP, rate limiting, upload seguro, permissões por grupo, LGPD; SEO técnico (sitemap e metadados, incluindo Open Graph), acessibilidade, testes E2E e Lighthouse.
 
-| Camada | Tecnologia |
-|--------|------------|
-| Backend | Python e Django |
-| Painel | Painel administrativo próprio |
-| Banco de dados | PostgreSQL |
-| Infraestrutura | Docker, Gunicorn, Nginx |
-| Qualidade | Testes automatizados com pytest |
+## Testes
+pytest em PostgreSQL com 48 arquivos de teste (incluindo E2E), organizados por camada.
 
-> Código-fonte, dados e acessos do cliente são privados. Este case usa apenas informações públicas do site.
+## Deploy e manutenção
+Imagem de produção versionada, Compose por cliente atrás de um Nginx compartilhado, **deploy e rollback** documentados, **backup e restauração ensaiados** e monitoramento.
+
+## Resultados comprováveis
+- Site no ar em [sanbert.com.br](https://sanbert.com.br), com miniatura de compartilhamento (Open Graph) funcionando.
+- Painel com guia de uso para o administrador do cliente (primeiro acesso, grupos, cadastro da primeira obra).
+
+## Aprendizados
+- Traduzir a rotina de uma construtora em um painel simples (formulários por tarefa, não por tabela).
+- Ensaiar backup e restauração **antes** de precisar deles.
